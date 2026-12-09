@@ -1,0 +1,2 @@
+timestamp,test,base_dir,files_expected,files_inspected,hdu_rows,field_rows,healpy_available
+2026-06-26 14:33:06,TEST 14-0 — QUIJOTE FITS Forensic Inspector,C:\Users\valen\Desktop\CEIA-CMB-Transition-26\Audits\QUIJOTE,12,12,24,108,True
