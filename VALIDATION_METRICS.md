@@ -120,7 +120,20 @@ Following the baseline and statistical/ML audits (`TEST 01`–`TEST 11A`), the m
 * **TEST 13B (Galactic-Consistent Audit):** Coordinate-consistent rerun keeps the same overall pattern (`REAL` median $\ell_c = 39.64$, zone fraction `0.0475`; `NULL` median $20.56$, zone fraction `0.1742`)[cite: 13].
 * **TEST 13C (Naked Spectrum Forensic Audit):** Direct analysis of the low-$\ell$ $D_\ell$ spectrum without transition families or optimizers shows rising power with multipole scale (`ceia_zone_24_30` global median $0.006248\text{ mK}^2$ vs. `post_31_40` $0.012361\text{ mK}^2$ and `high_41_60` $0.023483\text{ mK}^2$; global ratios `CEIA/Post = 0.505` and `CEIA/High = 0.266`) and `0.0` (`0%`) of the top-10 peaks inside $[24, 30]$[cite: 14].
 * **Epistemic Verdict:** Honest boundary/falsification result on COBE-DMR — the 4-year COBE low-$\ell$ sky-map spectrum and fits do not replicate the $\ell \approx 26$ signature against the shuffled null control and instead rise toward higher multipoles ($\ell \approx 40\text{–}60$), underscoring map/foreground/estimation limits on COBE without overriding the Planck/WMAP findings[cite: 10, 12, 14].
-* **TEST 14 (QUIJOTE DR1, TT):** Primary `I_STOKES` reconstruction (`TEST14A_v2_QUIJOTE_full_low_l_spectra.csv`, $\text{NSIDE} = 512$, valid sky fraction `0.5926`, `1,864,065` valid pixels), yielding CEIA-zone peak $\ell = 27.0$, centroid $\ell_{20\text{–}30} = 25.123$ ($\ell_{21\text{–}31} = 26.055$), `CEIA/Post` ratio `1.104`, `CEIA/High` ratio `1.165`, and split cross-to-diff ratio `297.67` (`abs_delta = 0.0130`).
+### Metrics — TEST 14 (QUIJOTE MFI DR1, `I_STOKES`, $\ell_{\max} = 80$, CEIA zone $\ell \in [24, 30]$)
+
+- **Data & Masking (14-0 & 14A/14B v2):** 12 audited QUIJOTE MFI DR1 maps (11, 13, 17, and 19 GHz; `full`, `half1`, and `half2`), `NSIDE = 512`, `RING`, Galactic coordinates, `BAD_DATA = -1.63750e+30` excluded; valid pixel fraction on full maps `0.59257` (`1,864,065` of `3,145,728` pixels).
+- **Zone Peak & Ratio (14A v2):** Within $\ell \in [24, 30]$, the zone peak occurs at $\ell = 27$ across all four frequencies (overall rank-1 peak at $\ell = 27$ for 13, 17, and 19 GHz; at $\ell = 58$ with `20.32 mK_CMB^2` for 11 GHz). Median ratio `CEIA [24,30] / Post [31,40]` is `1.059` (11 GHz), `1.060` (13 GHz), `1.050` (17 GHz), and `1.059` (19 GHz).
+- **Split-Half Consistency (14B v2):** Within `[24, 30]`, `Half1` and `Half2` agree closely across all channels (`half_ratio_h1_h2` between `0.990` and `1.005`), while the `Cross / Difference` ratio is `928.01` at 11 GHz and `577.94` at 13 GHz versus `17.40` at 17 GHz and `6.19` at 19 GHz.
+
+| Band | CEIA `[24,30]` Median $D_\ell$ (`mK_CMB^2`) | Peak in `[24,30]` ($\ell$ / $D_\ell$) | Ratio `[24,30] / [31,40]` | Split-Half Ratio `H1/H2` | Cross / Diff Ratio |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **11 GHz** | `17.76` | $\ell = 27$ (`20.05`) | `1.059` | `0.990` | `928.01` |
+| **13 GHz** | `9.72` | $\ell = 27$ (`10.92`) | `1.060` | `0.998` | `577.94` |
+| **17 GHz** | `3.45` | $\ell = 27$ (`3.89`) | `1.050` | `1.001` | `17.40` |
+| **19 GHz** | `2.23` | $\ell = 27$ (`2.53`) | `1.059` | `1.005` | `6.19` |
+
+> **Scope Note:** Descriptive primary-map audit only (no CEIA operator, no $\Lambda$CDM fit, no component separation); reflects strong foreground frequency scaling from 11 to 19 GHz alongside consistent $\ell = 27$ structure in the lower MFI bands.
 * **TEST 15 (CLASS DR1, EE):** `Q/U` spin-2 polarization reconstruction (`TEST15A_CLASS_full_EE_low_l_spectra.csv`, $\text{NSIDE} = 128$, valid sky fraction `0.7362`, `144,748` valid pixels), yielding CEIA-zone peak $\ell = 24.0$ (`Dl_EE = 3.072e-11`), centroid $\ell_{20\text{–}30} = 24.888$ ($\ell_{21\text{–}31} = 25.932$), `CEIA/Post` ratio `1.071`, `CEIA/High` ratio `1.488`, and split cross-to-diff ratio `30.94` (`avg_to_diff = 31.13`, `abs_delta = 1.427e-12`).
 
 #### TEST 16: Cross-Mission Meta Audit Matrix
