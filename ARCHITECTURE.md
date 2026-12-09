@@ -31,7 +31,11 @@ The verification framework separates data ingestion, raw/primary-map forensic in
                  |  Canonical Epistemic Audit Log   |
                  |  (Metrics, Fingerprints, Trails) |
                  +──────────────────────────────────+
+```
 
+### Abstract Interface Specification (Python Reference)
+
+```python
 """
 Zion Technologies - Semantics Interference Runtime (SIR)
 Abstract Integration Layer for Canonical Epistemic Integrity Audits (CEIA)
@@ -92,3 +96,4 @@ class CanonicalEpistemicAudit(abc.ABC):
         }
         self.audit_trail.append(log_entry)
         print(f"[CEIA-AUDIT-LOG] {test_id}: {status}")
+```
