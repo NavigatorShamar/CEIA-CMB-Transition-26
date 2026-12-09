@@ -1,0 +1,2 @@
+timestamp,dataset,unbinned_file,binned_file,total_runs,families,windows,seeds,ceia_reference_lc,ceia_zone_min,ceia_zone_max,S_wmap_zone_fraction,lc_mean,lc_median,lc_std,lc_min,lc_max,mean_distance_to_26p21
+2026-06-24 14:22:42,WMAP_9YR_TT,C:\Users\valen\Desktop\RRI\RRI 2.0\Oktogon\LapLAB\STandalone\WMAP\wmap_tt_spectrum_9yr_v5.txt,C:\Users\valen\Desktop\RRI\RRI 2.0\Oktogon\LapLAB\STandalone\WMAP\wmap_binned_tt_spectrum_9yr_v5.txt,200,8,5,5,26.21,24.0,30.0,0.44,31.58449220474462,26.500489060825515,22.55081335087764,-71.69120189448603,141.15783958824227,11.569133280919473
