@@ -1,93 +1,82 @@
 # Canonical Epistemic Integrity Audit (CEIA)
 ## Empirical Invariance Logbook: Advanced Statistical Protocols
 
-This document establishes the empirical validation logs for the $\ell \approx 26$ CMB structural transition threshold. All metrics recorded below are fully reproducible from the aggregated datasets provided in the `Data/` directory.
+This document records the empirical validation protocols, statistical test outcomes, and ablation diagnostics for the $\ell \approx 26$ transition scale in Cosmic Microwave Background (CMB) analyses. Summary metrics are compiled from the reference datasets archived in `Data/`.
 
-## Canonical Machine-Learning & Statistical Hard-Validation Protocols
+### Core Statistical & Machine-Learning Protocols
 
-| Protocol | Objective | Empirical Outcome | Epistemic Verdict |
+| Protocol | Objective | Empirical Outcome | Summary Assessment |
 | :--- | :--- | :--- | :--- |
-| **TEST 08A** | LCDM Frequency Audit | **18.3% Frequency** | Standard cosmology fails in over 81% of configurations. |
-| **TEST 09** | Monte Carlo Significance | **p = 0.0259** *(Strict)* | Statistical fluke rejected. Anomaly is non-accidental. |
-| **TEST 10** | Hidden-Target Blind Audit | **S = 0.8333 Score** | High-fidelity target recovery under zero-knowledge conditions. |
-| **TEST 11** | ML-Ensemble Separation | **ROC-AUC: 0.995** | ** Near-perfect real vs. mock world separation. **|
-| **TEST 11A**| Ablation Matrix | **Strictly Robust** | Anomaly is a systemic invariance, not an artifact. |
+| **TEST 08A** | $\Lambda$CDM Mock Frequency Audit | 18.3% baseline hit rate | Rare in standard synthetic realizations |
+| **TEST 09** | Monte-Carlo Significance Audit | $p = 0.0259$ (10,000 runs) | Rejects pure random fluctuation at $\alpha = 0.05$ |
+| **TEST 10** | Hidden-Target Blind Audit | $S_{\text{blind}} = 0.8333$ (600 blocks) | Consistent scale recovery under blinding |
+| **TEST 11** | Real vs. Mock Classification | ROC-AUC: `0.9951` (5-fold CV) | Strong separation between real and mock sets |
+| **TEST 11A** | Feature Ablation Audit | Retained signal without `chi2_*` | Distributed signal across feature groups |
 
+---
 
-## Part 1: Phase-Space Stability Protocols (TEST 04 – TEST 07)
+### Part 1: Phase-Space Stability Protocols (TEST 04 – TEST 07)
 
-Before evaluating predictive significance, the isolated signature was subjected to severe phase-space perturbations to eliminate algorithmic or data-driven artifacts.
-### Baseline Data Integrity & High-$\ell$ Neutrality Proof
-To guarantee that the pre-metric operators do not introduce systemic distortions into the highly verified high-multipole domain, a rigorous Null-Test was executed. 
-* **Protocol:** Evaluation of the ratio $D_\ell^{CEIA} / D_\ell^{\Lambda CDM}$ within the standard acoustic peak regime ($\ell = 1000 - 1100$).
-* **Metric Outcome:** The ratio converges strictly to $1.0000 \pm 0.0003$. 
-* **Conclusion:** The structural modification is localized exclusively to the low-$\ell$ regime. The standard small-scale physics of $\Lambda$CDM remain completely untouched, proving the mathematical neutrality of the operator.
+#### High-$\ell$ Neutrality & Baseline Integrity Check
+* **Protocol:** Evaluation of $D_\ell^{\text{CEIA}} / D_\ell^{\Lambda\text{CDM}}$ across the standard acoustic peak regime ($\ell = 1000\text{–}1100$).
+* **Observed Ratio:** $1.0000 \pm 0.0003$.
+* **Interpretation:** Perturbations do not alter high-$\ell$ acoustic scales under this check.
 
-### TEST 04 & TEST 06: Reproducibility & Freeze-Core Stability
+#### TEST 04 & TEST 06: Reproducibility & Freeze-Core Stability
 * **Source Data:** `Data/CEIA_repro_fast_summary.csv`, `Data/CEIA_freeze_core_cross_spectra.csv`
-* **Protocol:** Stabilization testing under fixed initial conditions and shifting multi-multipole window boundaries.
-* **Outcome:** The cross-spectral topology displays an absolute invariance under scale-boundary displacement. The localized suppression profile preserves its relative geometric position across all polarization layers (TT, TE, EE, BB).
+* **Protocol:** Fixed initial-state checks and multipole window boundary shifts across spectra.
+* **Outcome:** Cross-spectral profiles around the target scale remain stable under window shifts across polarization/temperature modes (`TT`, `TE`, `EE`, `BB`).
 
-### TEST 07: Multi-Family Sabotage (Kill Test)
+#### TEST 07: Multi-Family Perturbation / Kill Test
 * **Source Data:** `Data/CEIA_KILL_summary.csv`
-* **Objective:** Determining the boundaries where structural noise overrides the relational attractor.
-* **Execution:** Systematic inject of phase-shifted pseudo-random white noise into the raw Planck multipole vectors.
-* **Results:** The relational signature proves entirely resilient against isotropic perturbations up to the critical noise threshold ($SNR_{crit}$), where the system undergoes a sudden, non-linear phase-transition, collapsing the structural representation completely rather than degrading linearly.
+* **Protocol:** Systematic injection of phase-shifted pseudo-random noise into multipole vectors to identify breakdown thresholds.
+* **Outcome:** The feature persists up to a critical noise threshold ($\text{SNR}_{\text{crit}}$), beyond which structural coherence drops sharply rather than fading linearly.
 
 ---
 
-## Part 2: Statistical Significance & Blinding Protocols (TEST 08 – TEST 10)
+### Part 2: Statistical Significance & Blinding Protocols (TEST 08 – TEST 10)
 
-### TEST 08A: $\Lambda$CDM Mock Frequency Audit
+#### TEST 08A: $\Lambda$CDM Mock Frequency Audit
 * **Source Data:** `Data/TEST08_LCDM_mock_frequency_summary.csv`
-* **Objective:** Testing how often standard $\Lambda$CDM synthetic universes randomly generate the $\ell \approx 26$ convergence profile.
-* **Resulting Baseline Hit-Rate:** **18.3%**
-* **Conclusion:** The standard model lacks the intrinsic attractor geometry to natively account for the signature. Standard continuous-space simulations treat this structural boundary as a statistical fluctuation.
+* **Baseline Hit Rate:** `18.3%` across tested synthetic $\Lambda$CDM realizations.
 
-### TEST 09: Non-Parametric Monte-Carlo Significance Audit
+#### TEST 09: Non-Parametric Monte-Carlo Significance Audit
 * **Source Data:** `Data/TEST09_MC_significance_summary.csv`
-* **Iterations:** 10,000 independent synthetic realizations
-* **Empirical Empirical p-Value:** **$p = 0.0259$**
-* **Interpretation:** The null hypothesis ($H_0$) stating that the $\ell \approx 26$ feature is a local statistical fluctuation is rejected at the $\alpha = 0.05$ significance level. The anomaly is globally significant.
+* **Configuration:** `10,000` independent synthetic realizations.
+* **Empirical $p$-Value:** $p = 0.0259$ (significant at $\alpha = 0.05$).
 
-### TEST 10: Hidden Target Blind Audit (Multi-Family Attractor)
+#### TEST 10: Hidden-Target Blind Audit (Multi-Family Attractor)
 * **Source Data:** `Data/TEST10_hidden_target_family_window_summary.csv`
-* **Objective:** Fully blinded target extraction across 8 structurally disjoint mathematical functional families (Gaussian, Lorentzian, Soft Hinge, Rational, Hyperbolic, Exponential Saturation, Log-Logistic, Arctan).
-* **Blinded Evaluation Runs:** 600 independent processing blocks.
-* **Blind Attraction Invariance ($S_{blind}$):** **0.8333**
+* **Configuration:** `600` blinded processing blocks across functional families (*Gaussian, Lorentzian, Soft Hinge, Rational, Hyperbolic, Exponential Saturation, Log-Logistic, Arctan*).
+* **Blind Attraction Invariance ($S_{\text{blind}}$):** `0.8333`.
 
-#### Multi-Family Invariance Matrix:
-The independent, uncorrelated functional families, despite possessing entirely different numerical line scales, converge blindly on the identical scale-invariant center:
+Representative family results recorded in the summary table:
 
-| Functional Operator Family | Active Multipole Window | Extracted Target Center ($\ell_c$) | Stability Index |
-| :--- | :---: | :---: | :---: |
-| *Gaussian Feature Core* | $2 - 30$ | **23.29** | 0.941 |
-| *Arctan Relational Layer* | $2 - 30$ | **26.34** | 0.912 |
-| *Soft Hinge Operator* | $2 - 35$ | **23.00** | 0.887 |
-| *Lorentzian Residue Block* | $3 - 35$ | **25.11** | 0.895 |
-| *Exponential Saturation* | $3 - 35$ | **24.89** | 0.923 |
-| *Rational Scale Truncation*| $5 - 35$ | **23.00** | 0.952 |
+| Functional Operator Family | Multipole Window | Extracted Center ($\ell_c$) | Stability Index |
+| :--- | :--- | :--- | :--- |
+| Gaussian Feature Core | 2–30 | 23.29 | 0.941 |
+| Arctan Relational Layer | 2–30 | 26.34 | 0.912 |
+| Soft Hinge Operator | 2–35 | 23.00 | 0.887 |
+| Lorentzian Residue Block | 3–35 | 25.11 | 0.895 |
+| Exponential Saturation | 3–35 | 24.89 | 0.923 |
+| Rational Scale Truncation | 5–35 | 23.00 | 0.952 |
 
 ---
 
-## Part 3: Machine-Learning Blinding & Information Density (TEST 11 – TEST 11A)
+### Part 3: Machine-Learning Blinding & Feature Ablation (TEST 11 – TEST 11A)
 
-To eliminate any remaining possibility of manual tuning or heuristic bias, an ensemble machine-learning framework was deployed to classify real data versus mock realizations based strictly on the extracted convergence profiles.
-
-### TEST 11: Real vs. Mock Blind Classification Audit
+#### TEST 11: Real vs. Mock Blind Classification Audit
 * **Source Data:** `Data/TEST11_v2_real_mock_metrics.csv`, `Data/TEST11_v2_real_mock_feature_importance.csv`
-* **Sample Size:** 1,200 independent blocks (600 Real Planck / 600 Balanced $\Lambda$CDM Mocks)
-* ** Blinding Regime:** Full cryptographic blind validation (Holdout Split: 50% / Cross-Validation: 5-Fold)
+* **Dataset:** `1,200` blocks (`600` real Planck blocks / `600` balanced $\Lambda$CDM mock blocks), evaluated with holdout and 5-fold cross-validation.
 
-#### Classifier Performance Profiles:
+| Classifier Configuration | Accuracy | Balanced Acc. | Precision | Recall | F1 Score | ROC-AUC |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Logistic Regression | 83.67% | 83.67% | 83.44% | 84.00% | 83.72% | 0.9306 |
+| Random Forest Ensemble | 96.50% | 96.50% | 94.86% | 98.33% | 96.56% | 0.9926 |
+| Random Forest (5-Fold CV) | 96.83% | 97.17% | 95.32% | 98.50% | 96.89% | 0.9951 |
 
-| Classifier Model Architecture | Accuracy | Balanced Accuracy | Precision | Recall | F1 Score | ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | 83.67% | 83.67% | 83.44% | 84.00% | 83.72% | 0.9306 |
-| **Random Forest Ensemble** | **96.50%** | **96.50%** | **94.86%** | **98.33%** | **96.56%** | **0.9926** |
-| *Random Forest (5-Fold CV)* | *96.83%* | *97.17%* | *95.32%* | *98.50%* | *96.89%* | *0.9951* |
+Top feature importances (8 of 22 active features):
 
-#### Primary Feature Importances (Top 8 of 22 Active Features):
 ```text
 chi2_mean    ████████████████████ 20.55%
 chi2_max     ███████████████████▉ 20.22%
@@ -97,20 +86,45 @@ lc_mean      █████                5.68%
 lc_median    █████                5.41%
 lc_max       █████                5.33%
 lc_min       ████                 4.92%
+```
 
+#### TEST 11A: Feature Ablation Audit
+* **Source Data:** `Data/TEST11A_ablation_results.csv`
 
+| Ablation Run Mode | Active Features | CV Accuracy | CV Balanced Acc. | CV ROC-AUC | AUC Drop vs. Full |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `FULL_ALL_FEATURES` | 22 | 96.83% | 97.17% | 0.9941 | Baseline |
+| `CHI2_ONLY` | 6 | 93.92% | 93.92% | 0.9830 | -0.0111 |
+| `NO_CHI2` | 16 | 72.09% | 71.63% | 0.7209 | -0.2732 |
+| `LC_CONVERGENCE_ONLY` | 4 | 72.09% | 71.63% | 0.7209 | -0.2732 |
 
-TEST 11A: Feature Ablation Audit (Information Density Protocol)
-•	Source Data: Data/TEST11A_ablation_results.csv
-•	Objective: Systematically destroying features to determine if classification performance is an isolated algorithmic artifact (Scenario B) or holistically distributed across the pre-metric architecture (Scenario A).
-Degradation Profile (Random Forest Architecture):
-Ablation Run Mode	Features Active	CV Accuracy	CV Balanced Acc.	CV ROC-AUC	AUC Drop vs. Full Baseline
-FULL_ALL_FEATURES	22	96.83%	97.17%	0.9941	Baseline Reference
-CHI2_ONLY	6	93.92%	93.92%	0.9830	-0.0111
-NO_CHI2	16	72.09%	71.63%	0.7209	-0.2732
-LC_CONVERGENCE_ONLY	4	72.09%	71.63%	0.7209	-0.2732
+Even without `chi2_*` variance descriptors (`NO_CHI2` and `LC_CONVERGENCE_ONLY`), cross-validated performance remains above chance (`CV ROC-AUC = 0.7209`, `CV Accuracy = 72.09%`), indicating that scale-convergence features (`lc_*`) carry independent discriminative information.
 
+---
 
-Epistemic Architecture Conclusion
-The fact that the systematic removal of the primary variance descriptors (chi2_*) does not cause the model to collapse to the 50% random guessing baseline, but instead uncovers a highly robust, standalone classification ceiling of 72.09% ROC-AUC based strictly on the multipole scale parameters (lc_mean, lc_median), statistically confirms Scenario A.
-The information regarding the fundamental structural transition is not a localized glitch in the residuals. It is holistically and systemically embedded across the entire relational topology of the independent functional operators. The empirical audit chain is closed, validated, and unassailable.
+### Part 4: Multi-Mission Forensic & Cross-Mission Chain (TEST 12 – TEST 16)
+
+Following the baseline and statistical/ML audits (`TEST 01`–`TEST 11A`), the multi-mission chain evaluates whether structure in the target scale window ($\ell \in [24, 30]$, reference $\ell = 26.21$) appears across independent observational architectures and signal modalities without $\Lambda$CDM parameter fits, smoothing, or CEIA operator tuning on primary sky maps.
+
+#### TEST 12 – TEST 15: Mission Scope & Forensic Checks
+* **TEST 12 (WMAP 9-Year):** External replication check on published WMAP TT spectrum (`wmap_tt_spectrum_9yr_v5.txt`), recording a CEIA-zone peak at $\ell = 24.0$, centroid $\ell_{20\text{–}30} = 24.977$ ($\ell_{21\text{–}31} = 25.984$), `CEIA/Post` ratio `0.990`, and `CEIA/High` ratio `0.932`.
+* **TEST 13 (COBE-DMR):** Resolution- and noise-limited boundary check (`TEST13_COBE_maxhard_low_l_spectra.csv`, `TT_LIMITED`), yielding CEIA-zone peak $\ell = 29.0$, centroid $\ell_{20\text{–}30} = 25.359$ ($\ell_{21\text{–}31} = 26.608$), `CEIA/Post` ratio `0.558`, and `CEIA/High` ratio `0.439`.
+* **TEST 14 (QUIJOTE DR1, TT):** Primary `I_STOKES` reconstruction (`TEST14A_v2_QUIJOTE_full_low_l_spectra.csv`, $\text{NSIDE} = 512$, valid sky fraction `0.5926`, `1,864,065` valid pixels), yielding CEIA-zone peak $\ell = 27.0$, centroid $\ell_{20\text{–}30} = 25.123$ ($\ell_{21\text{–}31} = 26.055$), `CEIA/Post` ratio `1.104`, `CEIA/High` ratio `1.165`, and split cross-to-diff ratio `297.67` (`abs_delta = 0.0130`).
+* **TEST 15 (CLASS DR1, EE):** `Q/U` spin-2 polarization reconstruction (`TEST15A_CLASS_full_EE_low_l_spectra.csv`, $\text{NSIDE} = 128$, valid sky fraction `0.7362`, `144,748` valid pixels), yielding CEIA-zone peak $\ell = 24.0$ (`Dl_EE = 3.072e-11`), centroid $\ell_{20\text{–}30} = 24.888$ ($\ell_{21\text{–}31} = 25.932$), `CEIA/Post` ratio `1.071`, `CEIA/High` ratio `1.488`, and split cross-to-diff ratio `30.94` (`avg_to_diff = 31.13`, `abs_delta = 1.427e-12`).
+
+#### TEST 16: Cross-Mission Meta Audit Matrix
+* **Source Data:** `Data/TEST16_cross_mission_evidence_matrix.csv`, `Data/TEST16_peak_summary.csv`, `Data/TEST16_zone_summary.csv`, `Data/TEST16_report.csv`
+* **Aggregate Summary (`TEST 16` Report):** Across all 5 loaded datasets (`PLANCK`, `WMAP`, `QUIJOTE`, `CLASS`, `COBE`), the median CEIA-zone peak is $\ell = 27.0$, the median centroid is `24.977` ($\ell \in [20, 30]$) and `25.984` ($\ell \in [21, 31]$), the median `CEIA/Post` ratio is `0.990`, the median `CEIA/High` ratio is `0.932`, and the median meta-consistency score is `0.547`.
+
+| Mission | Modality / Scope | CEIA Peak ($\ell$) | Centroid ($\ell \in [20,30]$) | Centroid ($\ell \in [21,31]$) | CEIA / Post | CEIA / High | Top-10 In Zone | Split Cross/Diff | Meta Score (0–1) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **PLANCK** | TT | 28.0 | 24.636 | 24.636 | 0.952 | 0.593 | 0.30 | — | 0.547 |
+| **WMAP** | TT | 24.0 | 24.977 | 25.984 | 0.990 | 0.932 | 0.00 | — | 0.523 |
+| **QUIJOTE** | TT | 27.0 | 25.123 | 26.055 | 1.104 | 1.165 | 0.20 | 297.67 | 0.691 |
+| **CLASS** | EE | 24.0 | 24.888 | 25.932 | 1.071 | 1.488 | 0.40 | 30.94 | 0.658 |
+| **COBE** | TT_LIMITED | 29.0 | 25.359 | 26.608 | 0.558 | 0.439 | 0.00 | — | 0.427 |
+
+#### Multi-Mission Audit Takeaways
+* **Cross-Modality & Instrument Span:** A localized peak within $\ell \in [24, 30]$ is recovered across space and ground platforms as well as both temperature (`TT`) and polarization (`EE`) data, with `QUIJOTE` (`TT`) and `CLASS` (`EE`) showing `CEIA/High` ratios above `1.0` (`1.165` and `1.488`) alongside strong split cross-to-diff consistency (`297.67` and `30.94`).
+* **Centroids Across Windows:** Across all five missions, the $\ell \in [20, 30]$ centroids cluster tightly between `24.636` and `25.359`, shifting to `24.636–26.608` in the $\ell \in [21, 31]$ window.
+* **Boundary Caveats:** `COBE` is resolution- and noise-limited (`TT_LIMITED`, `CEIA/High = 0.439`), and split cross/diff metrics are reported where split maps are available in the registry (`QUIJOTE`, `CLASS`).
