@@ -1,0 +1,2 @@
+timestamp,test,field,lmax,ceia_reference,ceia_zone,top10_peak_fraction_inside_ceia,median_cross_to_diff_ratio,median_avg_to_diff_ratio,median_half_abs_delta
+2026-06-26 15:28:50,TEST 14B v2 — QUIJOTE Half Map Forensic Consistency,I_STOKES,80,26.21,24-30,0.18333333333333332,297.6697915666395,297.91979628833303,0.012997120191130973
