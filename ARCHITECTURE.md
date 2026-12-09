@@ -1,54 +1,50 @@
 # Canonical Epistemic Integrity Audit (CEIA)
 ## Software Architecture & Abstract Runtime Specification
 
-This document outlines the programmatic interface for execution logging and verification pipelines within the **Semantik Interferenz Runtime (SIR)** ecosystem.
+This document specifies the abstract programmatic interface for execution logging, forensic stage tracking, and verification pipelines within the **Semantics Interference Runtime (SIR)** ecosystem.
 
-The core operators of the pre-metric relational space geometry remain proprietary assets of **Zion Technologies**. They are executed inside hardware-isolated Zero-Trust Enclaves (Secure Enclaves) to maintain mathematical core integrity and prevent algorithmic leakage. This architecture specification provides the public integration layer for canonical audits.
+Core operators of the pre-metric relational geometry stack remain proprietary assets of **Zion Technologies**. Where enclave-isolated execution is used, core routines run inside hardware-isolated Zero-Trust Enclaves to protect intellectual property and prevent unintended leakage, while primary-sky forensic audits (`TEST 12`–`TEST 16`) can also run directly on public FITS/spectrum inputs without CEIA operators or model fits. This specification defines the public interface layer.
 
----
-
-## Technical Architecture Overview
-
-The verification runtime is structured into an abstract, stateless pipeline that ingests raw cosmological anisotropy streams (MCMC tracks or binned multipole vectors) and projects them into a relational topology map without establishing local metric coordinate grids.
+### Technical Architecture Overview
+The verification framework separates data ingestion, raw/primary-map forensic inspection, relational operator hooks, and immutable audit logging:
 
 ```text
-       [Raw CMB Multipole Stream / MCMC Chains]
-                          │
-                          ▼
-           +──────────────────────────────+
-           |   Abstract Ingestion Layer   |
-           +──────────────────────────────+
-                          │
-                          ▼
-           +──────────────────────────────+
-           | Proprietary Operator Kernel  |  <-- Executed inside Secure Enclave
-           | (Pre-Metric Relational Core) |      (Zero-Trust Isolation)
-           +──────────────────────────────+
-                          │
-                          ▼
-           +──────────────────────────────+
-           |  Canonical Epistemic Audit   |  <-- Publicly exposed Interface
-           |      Pipeline (CEIA)         |      (Tracks Tests 01 - 11A)
-           +──────────────────────────────+
-                          │
-                          ▼
-       [Verified Structural Fingerprints & Logs]
+       [Raw CMB Multipole Stream / Primary FITS Maps / MCMC Chains]
+                                  │
+                                  ▼
+                 +──────────────────────────────────+
+                 |     Abstract Ingestion Layer     |
+                 |  (FITS / BAD_DATA / Header Safe) |
+                 +──────────────────────────────────+
+                                  │
+                 ┌────────────────┴────────────────┐
+                 ▼                                 ▼
++─────────────────────────────────+  +───────────────────────────────+
+| Proprietary Operator Kernel     |  | Direct Forensic & Cross-      |
+| (Pre-Metric Relational Core;    |  | Mission Audit Layer           |
+|  Enclave / Zero-Trust Isolated) |  | (Tests 01–11A & Tests 12–16)  |
++─────────────────────────────────+  +───────────────────────────────+
+                 │                                 │
+                 └────────────────┬────────────────┘
+                                  ▼
+                 +──────────────────────────────────+
+                 |  Canonical Epistemic Audit Log   |
+                 |  (Metrics, Fingerprints, Trails) |
+                 +──────────────────────────────────+
 
-Abstract Interface Specification (Python Reference)
-The following interface defines the validation lifecycle deployed during the June 2026 Campaign (TEST 01 through TEST 11A).
 """
-Zion Technologies - Semantic Interference Runtime (SIR)
+Zion Technologies - Semantics Interference Runtime (SIR)
 Abstract Integration Layer for Canonical Epistemic Integrity Audits (CEIA)
 """
 
 from typing import Dict, Any, List, Optional
 import abc
 
+
 class CanonicalEpistemicAudit(abc.ABC):
     """
-    Abstract Base Class representing the CEIA execution pipeline.
-    Provides execution hooks for verification stages without exposing
-    underlying pre-metric operators.
+    Abstract base class representing the CEIA verification lifecycle.
+    Defines public execution hooks without exposing proprietary operators.
     """
 
     def __init__(self, config: Dict[str, Any]):
@@ -59,40 +55,40 @@ class CanonicalEpistemicAudit(abc.ABC):
     @abc.abstractmethod
     def ingest_anisotropy_stream(self, data_path: str) -> bool:
         """
-        Ingests CMB legacy streams (e.g., Planck PR3 maps or simulated chains).
-        Removes predefined coordinate grids and metrical scaling factors.
+        Ingests CMB primary maps, legacy spectra, or simulated chains while
+        respecting FITS headers, masks, and sentinel/BAD_DATA flags.
         """
         pass
 
     @abc.abstractmethod
     def execute_hidden_target_audit(self, families: List[str]) -> Dict[str, Any]:
         """
-        Abstract execution hook for TEST 10. Evaluates blind convergence
-        profiles across un-correlated mathematical functional layers.
+        Execution hook for blind scale-recovery checks across functional
+        families without inserting a priori target values.
         """
         pass
 
     @abc.abstractmethod
     def evaluate_ablation_entropy(self, active_features: List[str]) -> Dict[str, Any]:
         """
-        Abstract execution hook for TEST 11A. Tracks classification degradation
-        to verify distributed topological information density.
+        Execution hook for feature-ablation checks evaluating classification
+        stability when selected feature groups are removed.
         """
         pass
 
-    def log_verification_step(self, test_id: str, status: str, summary: Dict[str, Any]) -> None:
-        """Records audit state transformations to guarantee cryptographic accountability."""
+    def log_verification_step(
+        self,
+        test_id: str,
+        status: str,
+        summary: Dict[str, Any],
+        digest: Optional[str] = None,
+    ) -> None:
+        """Records structured audit steps for reproducible verification trails."""
         log_entry = {
             "test_id": test_id,
             "execution_status": status,
             "metrics_summary": summary,
-            "enclave_verified": True
+            "artifact_digest": digest,
         }
         self.audit_trail.append(log_entry)
-        print(f"[CEIA-AUDIT-LOG] {test_id}: {status} | Enclave Trust Verified.")
-
-Security & Enclave Guardrails
-1.	Zero Data Leakage: High-fidelity feature matrices (such as those analyzed in TEST11_v2_real_mock_features.csv) are generated deterministically inside the secure runtime. The public repository logs contain exclusively aggregated metrics and evaluation summaries.
-2.	Deterministic Sandboxing: The structural evaluation routines prevent heuristic cross-contamination or parameter-tuning loops. All statistical calculations are isolated from the input pipeline.
-3.	Hardware-Level Non-Repudiation: Real-time log outputs generated by the CanonicalEpistemicAudit framework are designed to be hashed cryptographically, ensuring that empirical results cannot be tampered with after execution.
-Document Version: 1.0.4 (June 2026 Architecture Release). Approved by Project Lead / The Navigator – Shamar — Zion Technologies Core.
+        print(f"[CEIA-AUDIT-LOG] {test_id}: {status}")
