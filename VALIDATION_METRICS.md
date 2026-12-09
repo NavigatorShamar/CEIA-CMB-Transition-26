@@ -1,4 +1,3 @@
-
 # Canonical Epistemic Integrity Audit (CEIA)
 ## Empirical Invariance Logbook: Advanced Statistical Protocols
 
