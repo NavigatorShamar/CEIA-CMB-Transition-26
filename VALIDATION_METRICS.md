@@ -87,4 +87,5 @@ Target band $\ell \in [24, 30]$, reference $\ell_{\text{ref}} = 26.21$, audited 
 | **COBE** | TT_LIMITED | 29.0 | 25.359 | 26.608 | 0.558 | 0.439 | 0.00 | — | 0.427[cite: 4] |
 
 * **Takeaways:**
-  * Cross-mission and cross-channel (`TT` and `EE`) consistency converges around $\ell \approx 24\text{–}28$, with `QUIJOTE
+  * Cross-mission and cross-channel (`TT` and `EE`) consistency converges around $\ell \approx 24\text{–}28$, with `QUIJOTE` (`CEIA/High = 1.165`, split `297.67`) and `CLASS` (`CEIA/High = 1.488`, split `30.94`) standing out sharply
+  * Source columns vary across entries (`TT`, `EE`, $\Delta\text{BIC}$, `sigma_Dl`), while `COBE` (`TT_LIMITED`, `CEIA/High = 0.439`) marks the resolution/noise floor and split ratios apply where split maps are registered (`QUIJOTE`, `CLASS`)[cite: 4]
