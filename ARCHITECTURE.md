@@ -9,7 +9,7 @@ Public multi-mission and validation audits (`TEST 04–16`) run directly on publ
 
 ## System Topology
 
-The architecture separates raw data ingestion, public forensic verification, isolated relational kernel execution, and immutable audit logging[cite: 6]:
+The architecture separates raw data ingestion, public forensic verification, isolated relational kernel execution, and immutable audit logging:
 
 ```text
       [Public CMB Spectra / Primary FITS Maps / Synthetic & Mock Sets]
@@ -35,18 +35,29 @@ The architecture separates raw data ingestion, public forensic verification, iso
                 │    Canonical Epistemic Audit Log     │
                 │  Metrics · Fingerprints · Run Trail  │
                 └──────────────────────────────────────┘
+```
 
-Core Design Principles
-Zero Primary-Map Fitting on Public Audits: Cross-mission and low-$\ell$ checks evaluate empirical structure directly rather than tuning $\Lambda\text{CDM}$ parameters onto primary maps.   Strict Data-Boundary Discipline: FITS coordinate systems, NSIDE/resolution limits, masks, and sentinel flags (BAD_DATA) are handled explicitly before any metric is computed[cite: 4, 6].Hard Separation of Public Proof & Proprietary Core: Reproducible forensic checks on public datasets stand on their own without exposing closed operator internals[cite: 6].Append-Only Audit Trail: Every stage records structured summaries, execution status, and optional artifact digests for traceable verification[cite: 6].
+---
 
-Abstract Interface Specification (Python)
+## Core Design Principles
 
+* **Zero Primary-Map Fitting on Public Audits:** Cross-mission and low-$\ell$ checks evaluate empirical structure directly rather than tuning $\Lambda\text{CDM}$ parameters onto primary maps
+* **Strict Data-Boundary Discipline:** FITS coordinate systems, `NSIDE`/resolution limits, masks, and sentinel flags (`BAD_DATA`) are handled explicitly before any metric is computed
+* **Hard Separation of Public Proof & Proprietary Core:** Reproducible forensic checks on public datasets stand on their own without exposing closed operator internals
+* **Append-Only Audit Trail:** Every stage records structured summaries, execution status, and optional artifact digests for traceable verification
+
+---
+
+## Abstract Interface Specification (Python)
+
+```python
 """
 Zion Technologies — Semantics Interference Runtime (SIR)
 Public Abstract Interface for Canonical Epistemic Integrity Audits (CEIA)
 """
 
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Union
+from pathlib import Path
 import abc
 
 
@@ -62,7 +73,7 @@ class CanonicalEpistemicAudit(abc.ABC):
         self.is_blinded: bool = config.get("blinded_regime", True)
 
     @abc.abstractmethod
-    def ingest_anisotropy_stream(self, data_path: str) -> bool:
+    def ingest_anisotropy_stream(self, data_path: Union[str, Path]) -> bool:
         """
         Loads CMB spectra, primary sky maps, or mock realizations while
         enforcing header, mask, coordinate, and BAD_DATA integrity.
@@ -91,6 +102,7 @@ class CanonicalEpistemicAudit(abc.ABC):
         status: str,
         summary: Dict[str, Any],
         digest: Optional[str] = None,
+        emit_stdout: bool = True,
     ) -> None:
         """Appends a structured, reproducible record to the audit trail."""
         entry = {
@@ -100,4 +112,6 @@ class CanonicalEpistemicAudit(abc.ABC):
             "artifact_digest": digest,
         }
         self.audit_trail.append(entry)
-        print(f"[CEIA-AUDIT-LOG] {test_id}: {status}")
+        if emit_stdout:
+            print(f"[CEIA-AUDIT-LOG] {test_id}: {status}")
+```
