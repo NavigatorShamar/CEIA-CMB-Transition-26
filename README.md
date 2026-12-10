@@ -3,20 +3,20 @@
 
 > **A recurring scale signature near ℓ ≈ 26 (target band ℓ ∈ [24, 30]) persists across independent CMB datasets, signal modes (`TT` and `EE`), blind classifiers, and split-map checks—where standard ΛCDM expectations and pure noise face serious tension.**
 
-This repository documents the empirical audit pipeline of the **Resonanzraum-Initiative** across 16 test stages and multi-mission datasets (`Planck`, `WMAP`, `COBE-DMR`, `QUIJOTE`, and `CLASS`). Primary-sky forensic audits (`TEST 12–16`) run directly on public products without $\Lambda\text{CDM}$ parameter fits, likelihood tuning, smoothing, or internal CEIA operator intervention on primary maps—making the observed scale coherence a direct stress test for conventional large-angle interpretations[cite: 4, 5, 6].
+This repository documents the empirical audit pipeline of the **Resonanzraum-Initiative** across 16 test stages and multi-mission datasets (`Planck`, `WMAP`, `COBE-DMR`, `QUIJOTE`, and `CLASS`). Primary-sky forensic audits (`TEST 12–16`) run directly on public products without $\Lambda\text{CDM}$ parameter fits, likelihood tuning, smoothing, or internal CEIA operator intervention on primary maps—making the observed scale coherence a direct stress test for conventional large-angle interpretations.
 
-*(Note: Tests 01–03 are intentionally omitted from this public logbook[cite: 4, 5].)*
+*(Note: Tests 01–03 are intentionally omitted from this public logbook.)*
 
 ---
 
 ## Why This Matters
 
-Conventional $\Lambda\text{CDM}$ narratives routinely treat low-$\ell$ anomalies as cosmic variance, foreground residuals, or statistical flukes. The test series here probes whether the $\ell \approx 26$ feature behaves like an accidental artifact or like a structured, repeatable signature[cite: 4, 5]:
+Conventional $\Lambda\text{CDM}$ narratives routinely treat low-$\ell$ anomalies as cosmic variance, foreground residuals, or statistical flukes. The test series here probes whether the $\ell \approx 26$ feature behaves like an accidental artifact or like a structured, repeatable signature:
 
 * **Against synthetic ΛCDM & noise:** Only an `18.3%` baseline hit rate appears in $\Lambda\text{CDM}$ mocks (`TEST 08A`), while `10,000` Monte-Carlo realizations yield `p = 0.0259` (`TEST 09`).
-* **Blind separation & feature survival:** Real vs. mock classification reaches `96.83%` 5-fold CV accuracy (`ROC-AUC = 0.9951` in `TEST 11`), and scale-convergence features (`lc_*`) retain discriminative signal even without `chi2_*` descriptors (`72.09%` CV accuracy in `TEST 11A`)[cite: 4].
-* **Cross-mission & cross-channel reach:** Independent audits span space and ground instruments (`WMAP` 9-year `TT`, `QUIJOTE` MFI DR1 `11–19 GHz` `I_STOKES`, `CLASS` DR1 `40 GHz` `Q/U` reconstructed to `EE`), with strong half/split stability where split maps exist (`TEST 12–16`)[cite: 4, 5].
-* **Honest boundary discipline:** `COBE-DMR` (`TT_LIMITED`) is explicitly audited as a resolution- and noise-limited boundary case rather than forced into a false positive (`TEST 13 / 13B / 13C`)[cite: 4, 5].
+* **Blind separation & feature survival:** Real vs. mock classification reaches `96.83%` 5-fold CV accuracy (`ROC-AUC = 0.9951` in `TEST 11`), and scale-convergence features (`lc_*`) retain discriminative signal even without `chi2_*` descriptors (`72.09%` CV accuracy in `TEST 11A`).
+* **Cross-mission & cross-channel reach:** Independent audits span space and ground instruments (`WMAP` 9-year `TT`, `QUIJOTE` MFI DR1 `11–19 GHz` `I_STOKES`, `CLASS` DR1 `40 GHz` `Q/U` reconstructed to `EE`), with strong half/split stability where split maps exist (`TEST 12–16`).
+* **Honest boundary discipline:** `COBE-DMR` (`TT_LIMITED`) is explicitly audited as a resolution- and noise-limited boundary case rather than forced into a false positive (`TEST 13 / 13B / 13C`).
 
 ---
 
@@ -44,30 +44,30 @@ Conventional $\Lambda\text{CDM}$ narratives routinely treat low-$\ell$ anomalies
 | **TEST 15 (15-0/15-0b/15A/15B)** | CLASS (DR1, `40 GHz`) | Ground / `EE` (`Q/U`) | Polarization `EE` peak at $\ell = 24$, `CEIA/High = 1.4881`, `M1/M2` split check | DOCUMENTED |
 | **TEST 16** | Cross-Mission Meta Audit | Multi-Mission | Median CEIA peak $\ell = 27.0$, centroid (`21–31`) `25.984` across `5` sets | DOCUMENTED |
 
-Full tables, parameters, and per-mission breakdowns live in [`VALIDATION_METRICS.md`](VALIDATION_METRICS.md)[cite: 4, 5].
+Full tables, parameters, and per-mission breakdowns live in [`VALIDATION_METRICS.md`](VALIDATION_METRICS.md).
 
 ---
 
 ## Visual Diagnostics
 
-Generated locally without model fitting or primary-map smoothing[cite: 4, 5]:
-* **Figure 1 (`TEST 04–07`):** Stability, window shifts, high-$\ell$ neutrality, and noise-perturbation thresholds[cite: 4, 5].
-* **Figure 2 (`TEST 11 / 11A`):** Real vs. $\Lambda\text{CDM}$ mock separation and feature-ablation behavior[cite: 4, 5].
-* **Figure 3 (`TEST 16`):** Cross-mission summary across `Planck`, `WMAP`, `QUIJOTE`, `CLASS`, and `COBE-DMR`[cite: 4, 5].
+Generated locally without model fitting or primary-map smoothing:
+* **Figure 1 (`TEST 04–07`):** Stability, window shifts, high-$\ell$ neutrality, and noise-perturbation thresholds.
+* **Figure 2 (`TEST 11 / 11A`):** Real vs. $\Lambda\text{CDM}$ mock separation and feature-ablation behavior.
+* **Figure 3 (`TEST 16`):** Cross-mission summary across `Planck`, `WMAP`, `QUIJOTE`, `CLASS`, and `COBE-DMR`.
 
 ---
 
 ## Repository Layout
 
-* `Data/` — Audit tables, Monte-Carlo and ML summaries, and cross-mission outputs[cite: 4, 5]
-* `Assets/` — Diagnostic dashboards and overview figures[cite: 5]
-* `VALIDATION_METRICS.md` — Detailed numerical protocols and audit tables[cite: 4, 5]
-* `ARCHITECTURE.md` — Runtime and interface specification ([`Zion Technologies`](ARCHITECTURE.md))[cite: 6]
+* `Data/` — Audit tables, Monte-Carlo and ML summaries, and cross-mission outputs
+* `Assets/` — Diagnostic dashboards and overview figures
+* `VALIDATION_METRICS.md` — Detailed numerical protocols and audit tables
+* `ARCHITECTURE.md` — Runtime and interface specification ([`Zion Technologies`](ARCHITECTURE.md))
 
 ---
 
 ## Scope & IP Boundary
 
-Forensic audit scripts, logs, and summary tables for public datasets are published for independent verification[cite: 4, 5]. Core relational operators and runtime internals of the **Resonanzraum-Initiative** / **Zion Technologies** remain proprietary and closed-source[cite: 5, 6]. Empirical consistency across independent datasets and splits is documented here as a forensic record; broader theoretical implications are developed in the accompanying manuscripts rather than asserted as fitted $\Lambda\text{CDM}$ parameters[cite: 4, 5].
+Forensic audit scripts, logs, and summary tables for public datasets are published for independent verification. Core relational operators and runtime internals of the **Resonanzraum-Initiative** / **Zion Technologies** remain proprietary and closed-source. Empirical consistency across independent datasets and splits is documented here as a forensic record; broader theoretical implications are developed in the accompanying manuscripts rather than asserted as fitted $\Lambda\text{CDM}$ parameters.
 
-© 2026 Resonanzraum-Initiative. All rights reserved[cite: 5].
+© 2026 Resonanzraum-Initiative. All rights reserved.
