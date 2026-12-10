@@ -1,0 +1,2 @@
+timestamp,test,files,fields,median_valid_fraction,median_m1_m2_corr,median_avg_to_diff_std_ratio
+2026-06-26 22:41:45,TEST 15-0b — CLASS DR1 Polarization Map Characterization,3,V_POLARISATION|Q_POLARISATION|U_POLARISATION,0.7362263997395834,0.4443664030784997,0.8061446553455948
