@@ -1,0 +1,2 @@
+timestamp,test,registry_used,missions_loaded,n_missions_loaded,ceia_reference,ceia_zone,median_ceia_peak_ell,median_centroid_20_30,median_centroid_21_31,median_ceia_to_post_ratio,median_ceia_to_high_ratio,median_meta_consistency_score_0_1,skipped
+2026-06-27 20:10:10,TEST 16 — Cross-Mission Meta Audit,C:\Users\valen\Desktop\CEIA-CMB-Transition-26\_LAB_STRUCTURE_RESOLVER\LAB_STRUCTURE_registry.csv,PLANCK|WMAP|QUIJOTE|CLASS|COBE,5,26.21,24-30,27.0,24.976691579283273,25.983671957474215,0.9902887767800408,0.9321758921370598,0.5473035797402686,
