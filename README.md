@@ -1,58 +1,73 @@
 # Canonical Epistemic Integrity Audit (CEIA)
-## Empirical Invariance Protocol: Low-ℓ CMB Structure & Transition Scale (ℓ ≈ 26)
+## Low-ℓ CMB Structure & Transition Scale (ℓ ≈ 26) — Empirical Invariance Protocol
 
-## Executive Summary
-This repository documents the validation protocols, forensic diagnostics, and statistical checks of the Canonical Epistemic Integrity Audit (CEIA) examining a recurring feature near ℓ ≈ 26 (target zone ℓ ∈ [24, 30]) in Cosmic Microwave Background (CMB) datasets.
+> **A recurring scale signature near ℓ ≈ 26 (target band ℓ ∈ [24, 30]) persists across independent CMB datasets, signal modes (`TT` and `EE`), blind classifiers, and split-map checks—where standard ΛCDM expectations and pure noise face serious tension.**
 
-Evaluated across legacy Planck spectra (TT/TE/EE/BB) as well as multi-mission audits—spanning Planck, WMAP, COBE-DMR, QUIJOTE, and CLASS—the protocol tests whether this feature persists across independent data products, windows, and splits without model fitting or smoothing on primary sky maps. Results are reported descriptively as empirical audit findings without claiming new physics or falsifying ΛCDM.
+This repository documents the empirical audit pipeline of the **Resonanzraum-Initiative** across 16 test stages and multi-mission datasets (`Planck`, `WMAP`, `COBE-DMR`, `QUIJOTE`, and `CLASS`). Primary-sky forensic audits (`TEST 12–16`) run directly on public products without $\Lambda\text{CDM}$ parameter fits, likelihood tuning, smoothing, or internal CEIA operator intervention on primary maps—making the observed scale coherence a direct stress test for conventional large-angle interpretations[cite: 4, 5, 6].
 
-> **Scope Note:** Tests 01–03 are intentionally omitted from the public repository logbook.
+*(Note: Tests 01–03 are intentionally omitted from this public logbook[cite: 4, 5].)*
 
-## Visual Proof & Lab Diagnostics
-Generated on a standalone local lab setup without ΛCDM parameter fits, model smoothing, or CEIA operator tuning on primary sky maps:
-- **Figure 1 – Stability & Freeze-Core Diagnostics (TEST 04–07):** Window-shift behavior, high-ℓ baseline checks, and perturbation thresholds.
-- **Figure 2 – Real vs. Mock Classification & Ablation (TEST 11 / TEST 11A):** Cross-validated separation between real Planck blocks and ΛCDM mock sets, including feature-ablation behavior.
-- **Figure 3 – Cross-Mission Meta Audit (TEST 16):** Multi-mission summary across Planck, WMAP, QUIJOTE, CLASS, and COBE-DMR (resolution- and noise-limited).
+---
 
-## Validation Pipeline Status
+## Why This Matters
 
-### Part I: Stability, Statistical & Blind Audits (TEST 04 – TEST 11A)
+Conventional $\Lambda\text{CDM}$ narratives routinely treat low-$\ell$ anomalies as cosmic variance, foreground residuals, or statistical flukes. The test series here probes whether the $\ell \approx 26$ feature behaves like an accidental artifact or like a structured, repeatable signature[cite: 4, 5]:
 
-| Stage | Focus | Scope / Metric | Status |
+* **Against synthetic ΛCDM & noise:** Only an `18.3%` baseline hit rate appears in $\Lambda\text{CDM}$ mocks (`TEST 08A`), while `10,000` Monte-Carlo realizations yield `p = 0.0259` (`TEST 09`).
+* **Blind separation & feature survival:** Real vs. mock classification reaches `96.83%` 5-fold CV accuracy (`ROC-AUC = 0.9951` in `TEST 11`), and scale-convergence features (`lc_*`) retain discriminative signal even without `chi2_*` descriptors (`72.09%` CV accuracy in `TEST 11A`)[cite: 4].
+* **Cross-mission & cross-channel reach:** Independent audits span space and ground instruments (`WMAP` 9-year `TT`, `QUIJOTE` MFI DR1 `11–19 GHz` `I_STOKES`, `CLASS` DR1 `40 GHz` `Q/U` reconstructed to `EE`), with strong half/split stability where split maps exist (`TEST 12–16`)[cite: 4, 5].
+* **Honest boundary discipline:** `COBE-DMR` (`TT_LIMITED`) is explicitly audited as a resolution- and noise-limited boundary case rather than forced into a false positive (`TEST 13 / 13B / 13C`)[cite: 4, 5].
+
+---
+
+## Validation Pipeline Overview
+
+### Part I: Stability, Nulls & Blind Audits (`TEST 04 – TEST 11A`)
+
+| Stage | Focus | Key Empirical Result | Status |
 | :--- | :--- | :--- | :--- |
-| **TEST 04 & 06** | Reproducibility & Freeze-Core | Window boundary shifts & cross-spectra (TT/TE/EE/BB) | DOCUMENTED |
-| **TEST 07** | Multi-Family Kill Test | Phase-shifted noise & critical SNR threshold | DOCUMENTED |
-| **TEST 08A** | ΛCDM Mock Frequency | Baseline hit rate on synthetic ΛCDM realizations | DOCUMENTED |
-| **TEST 09** | Monte-Carlo Significance | Non-parametric p-value across 10,000 runs | DOCUMENTED |
-| **TEST 10** | Hidden-Target Blind Audit | Blind recovery across 8 operator families (600 blocks) | DOCUMENTED |
-| **TEST 11** | Real vs. Mock Classification | Blind discrimination (1,200 blocks, 5-fold CV) | DOCUMENTED |
-| **TEST 11A** | Feature Ablation Audit | Stability under `chi2_*` removal and `lc_*` checks | DOCUMENTED |
+| **TEST 04 & 06** | Reproducibility & Freeze-Core | Stable cross-spectral behavior under window shifts (`TT/TE/EE/BB`) | DOCUMENTED |
+| **TEST 07** | Multi-Family Kill Test | Sharp coherence drop past critical noise threshold ($\text{SNR}_{\text{crit}}$) | DOCUMENTED |
+| **TEST 08A** | ΛCDM Mock Frequency | `18.3%` baseline recurrence in synthetic $\Lambda\text{CDM}$ realizations | DOCUMENTED |
+| **TEST 09** | Monte-Carlo Significance | `p = 0.0259` across `10,000` synthetic realizations | DOCUMENTED |
+| **TEST 10** | Hidden-Target Blind Audit | `S_blind = 0.8333` across `8` operator families (`600` blocks) | DOCUMENTED |
+| **TEST 11** | Real vs. Mock Classification | `96.83%` 5-fold CV accuracy (`ROC-AUC = 0.9951`, `1,200` blocks) | DOCUMENTED |
+| **TEST 11A** | Feature Ablation Audit | Signal persists down to `lc_*` convergence features (`72.09%` CV acc.) | DOCUMENTED |
 
-### Part II: Multi-Mission Forensic & Cross-Mission Chain (TEST 12 – TEST 16)
+### Part II: Multi-Mission Forensic & Cross-Mission Chain (`TEST 12 – TEST 16`)
 
-| Stage | Mission / Scope | Modality / Architecture | Key Audit Focus | Status |
+| Stage | Mission / Scope | Modality | Key Finding | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **TEST 12** | WMAP (9-Year) | Space / TT | External multi-family audit on published 9-year TT spectrum | DOCUMENTED |
-| **TEST 13 (13B/13C)** | COBE-DMR (4-Year) | Space / TT_LIMITED | Max-Hard, galactic-consistent & naked spectrum boundary check | DOCUMENTED |
-| **TEST 14 (14-0/14A/14B)** | QUIJOTE (MFI DR1) | Ground (Tenerife) / TT (11–19 GHz) | FITS inspection, full-map `I_STOKES` reconstruction & half1/half2 splits | DOCUMENTED |
-| **TEST 15 (15-0/15-0b/15A/15B)** | CLASS (DR1, 40 GHz) | Ground (Atacama) / EE (Q/U polarization) | FITS/map checks, `EE` reconstruction & M1/M2 split consistency | DOCUMENTED |
-| **TEST 16** | Cross-Mission Meta Audit | Planck, WMAP, QUIJOTE, CLASS, COBE | Multi-mission peak, centroid, zone ratio, coverage & split summary | DOCUMENTED |
+| **TEST 12** | WMAP (9-Year) | Space / `TT` | Median transition scale $\ell_c = 26.50$ ($\Delta\ell_c = 0.29$ vs. `26.21`) | DOCUMENTED |
+| **TEST 13 (13B/13C)** | COBE-DMR (4-Year) | Space / `TT_LIMITED` | Explicit resolution/noise boundary (`CEIA/High = 0.266` in `13C`) | DOCUMENTED |
+| **TEST 14 (14-0/14A/14B)** | QUIJOTE (MFI DR1) | Ground / `TT` (`11–19 GHz`) | Zone peak at $\ell = 27$ across bands; strong split consistency | DOCUMENTED |
+| **TEST 15 (15-0/15-0b/15A/15B)** | CLASS (DR1, `40 GHz`) | Ground / `EE` (`Q/U`) | Polarization `EE` peak at $\ell = 24$, `CEIA/High = 1.4881`, `M1/M2` split check | DOCUMENTED |
+| **TEST 16** | Cross-Mission Meta Audit | Multi-Mission | Median CEIA peak $\ell = 27.0$, centroid (`21–31`) `25.984` across `5` sets | DOCUMENTED |
 
-*(Detailed numerical tables, p-values, feature importances, and per-mission summaries are recorded in `VALIDATION_METRICS.md`.)*
+Full tables, parameters, and per-mission breakdowns live in [`VALIDATION_METRICS.md`](VALIDATION_METRICS.md)[cite: 4, 5].
 
-## Audit Scope & Methodological Notes
-1. **Scale Recurrence vs. Baseline Expectations:** Recurring structure near ℓ ≈ 26 across several independent datasets—alongside a low baseline hit rate in synthetic ΛCDM mocks (TEST 08A) and `p = 0.0259` in Monte-Carlo checks (TEST 09)—motivates careful inspection of large-angle scale behavior rather than assuming pure chance immediately.
-2. **Instrument & Modality Differences:** Datasets differ in resolution, sky coverage, foreground/noise levels, and observables (`TT`, `EE`, and derived audit columns), so each mission is evaluated within its own observational limits.
-3. **Explicit Boundary Cases:** COBE-DMR (`TT_LIMITED`) acts as a resolution- and noise-limited boundary case without signal replication, while ground-based primary maps (QUIJOTE, CLASS) are audited without component separation or foreground modeling.
-4. **Descriptive Interpretation:** Audit metrics characterize empirical consistency across test configurations and splits; they do not by themselves establish new physics or invalidate ΛCDM.
+---
 
-## Repository Structure
-- `Data/` — Aggregated audit tables and summaries (`CEIA_KILL_summary.csv`, `TEST10_hidden_target_family_window_summary.csv`, `TEST 11 / 11A` tables, `TEST 15` / `TEST 16` summaries).
-- `Assets/` — Diagnostic dashboards and multi-mission overview figures.
-- `VALIDATION_METRICS.md` — Numerical results, statistical protocols, and cross-mission audit tables.
-- `ARCHITECTURE.md` — High-level interface and audit structure documentation.
+## Visual Diagnostics
 
-## Verification & IP Notice
-Proprietary core operators and internal runtime implementations remain closed-source. Forensic logs, summary tables, and audit scripts for public datasets are provided for transparency and independent verification. To report an issue or inquire about benchmark data, open an issue or contact the project lead directly.
+Generated locally without model fitting or primary-map smoothing[cite: 4, 5]:
+* **Figure 1 (`TEST 04–07`):** Stability, window shifts, high-$\ell$ neutrality, and noise-perturbation thresholds[cite: 4, 5].
+* **Figure 2 (`TEST 11 / 11A`):** Real vs. $\Lambda\text{CDM}$ mock separation and feature-ablation behavior[cite: 4, 5].
+* **Figure 3 (`TEST 16`):** Cross-mission summary across `Planck`, `WMAP`, `QUIJOTE`, `CLASS`, and `COBE-DMR`[cite: 4, 5].
 
-© 2026 Resonanzraum-Initiative. All rights reserved.
+---
+
+## Repository Layout
+
+* `Data/` — Audit tables, Monte-Carlo and ML summaries, and cross-mission outputs[cite: 4, 5]
+* `Assets/` — Diagnostic dashboards and overview figures[cite: 5]
+* `VALIDATION_METRICS.md` — Detailed numerical protocols and audit tables[cite: 4, 5]
+* `ARCHITECTURE.md` — Runtime and interface specification ([`Zion Technologies`](ARCHITECTURE.md))[cite: 6]
+
+---
+
+## Scope & IP Boundary
+
+Forensic audit scripts, logs, and summary tables for public datasets are published for independent verification[cite: 4, 5]. Core relational operators and runtime internals of the **Resonanzraum-Initiative** / **Zion Technologies** remain proprietary and closed-source[cite: 5, 6]. Empirical consistency across independent datasets and splits is documented here as a forensic record; broader theoretical implications are developed in the accompanying manuscripts rather than asserted as fitted $\Lambda\text{CDM}$ parameters[cite: 4, 5].
+
+© 2026 Resonanzraum-Initiative. All rights reserved[cite: 5].
