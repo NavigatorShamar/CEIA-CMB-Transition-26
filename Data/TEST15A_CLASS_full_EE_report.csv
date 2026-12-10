@@ -1,0 +1,2 @@
+timestamp,test,field_input,spectrum,lmax,ceia_reference,ceia_zone,valid_fraction,top10_peak_fraction_inside_ceia,median_ceia_Dl_EE,median_post_31_40_Dl_EE,median_high_41_60_Dl_EE
+2026-06-27 08:15:49,TEST 15A — CLASS DR1 Full Survey EE Forensic Reconstruction,Q_POLARISATION|U_POLARISATION,EE,80,26.21,24-30,0.7362263997395834,0.4,2.8054422612884036e-11,2.6183527527542508e-11,1.885315119856973e-11

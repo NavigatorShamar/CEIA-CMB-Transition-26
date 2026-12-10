@@ -1,0 +1,2 @@
+timestamp,test,field_input,spectrum,lmax,ceia_reference,ceia_zone,top10_peak_fraction_inside_ceia,cross_to_diff_ratio,avg_to_diff_ratio,m1_m2_abs_delta,common_valid_fraction
+2026-06-27 08:16:07,TEST 15B — CLASS DR1 M1/M2 EE Split Consistency,Q_POLARISATION|U_POLARISATION,EE,80,26.21,24-30,0.32,30.939623428988465,31.131269659403394,1.4272158155405367e-12,0.7362263997395834
