@@ -138,6 +138,7 @@ Following the baseline and statistical/ML audits (`TEST 01`–`TEST 11A`), the m
 ```[cite: 15, 16, 17, 18]
 
 * **TEST 15-0 (CLASS DR1 FITS Forensic Inspector):** Inspects all three official NASA/LAMBDA CLASS 40 GHz DR1 maps (`class_dr1_40GHz_skymap_n128.fits`, `m1`, `m2`; `7,087,680` bytes each, `healpy` available) prior to spectral reconstruction (`27` field entries across `V_POLARISATION`, `Q_POLARISATION`, `U_POLARISATION` in `K` and covariance fields `VV`, `VQ`, `VU`, `QQ`, `QU`, `UU` in `sec`). Confirms `NSIDE = 128` (`196,608` pixels), `RING` ordering, and `COORDSYS = C`, with `144,748 / 196,608` valid pixels (`valid_fraction ≈ 0.7362`) on polarization and diagonal covariance fields[cite: 21, 23].
+* **TEST 15-0b (CLASS DR1 Polarization Map Characterization):** Characterizes `V_POLARISATION`, `Q_POLARISATION`, and `U_POLARISATION` (`K`, `NSIDE = 128`, `RING`, `COORDSYS = C`) across `full`, `m1`, and `m2` prior to $C_\ell$ or $E/B$ spectral reconstruction, confirming `144,748 / 196,608` valid pixels (`0.736226`) per field and split-half (`M1` vs. `M2`) pixel correlations of `0.0003` (`V`), `0.4444` (`Q`), and `0.6751` (`U`) with `avg_to_diff_std_ratio` values of `0.5002` (`V`), `0.8061` (`Q`), and `1.1353` (`U`)[cite: 17, 18].
 
 
 #### TEST 16: Cross-Mission Meta Audit Matrix
