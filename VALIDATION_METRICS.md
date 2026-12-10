@@ -137,7 +137,8 @@ Following the baseline and statistical/ML audits (`TEST 01`–`TEST 11A`), the m
 * **Epistemic Verdict:** Descriptive primary-map audit only (no CEIA operator, no $\Lambda$CDM fit, no component separation) — shows strong foreground amplitude scaling from 11 to 19 GHz alongside consistent $\ell = 27$ structure and strong split-half cross-to-difference coherence in the 11–13 GHz bands.
 ```[cite: 15, 16, 17, 18]
 
-* **TEST 15 (CLASS DR1, EE):** `Q/U` spin-2 polarization reconstruction (`TEST15A_CLASS_full_EE_low_l_spectra.csv`, $\text{NSIDE} = 128$, valid sky fraction `0.7362`, `144,748` valid pixels), yielding CEIA-zone peak $\ell = 24.0$ (`Dl_EE = 3.072e-11`), centroid $\ell_{20\text{–}30} = 24.888$ ($\ell_{21\text{–}31} = 25.932$), `CEIA/Post` ratio `1.071`, `CEIA/High` ratio `1.488`, and split cross-to-diff ratio `30.94` (`avg_to_diff = 31.13`, `abs_delta = 1.427e-12`).
+* **TEST 15-0 (CLASS DR1 FITS Forensic Inspector):** Inspects all three official NASA/LAMBDA CLASS 40 GHz DR1 maps (`class_dr1_40GHz_skymap_n128.fits`, `m1`, `m2`; `7,087,680` bytes each, `healpy` available) prior to spectral reconstruction (`27` field entries across `V_POLARISATION`, `Q_POLARISATION`, `U_POLARISATION` in `K` and covariance fields `VV`, `VQ`, `VU`, `QQ`, `QU`, `UU` in `sec`). Confirms `NSIDE = 128` (`196,608` pixels), `RING` ordering, and `COORDSYS = C`, with `144,748 / 196,608` valid pixels (`valid_fraction ≈ 0.7362`) on polarization and diagonal covariance fields[cite: 21, 23].
+
 
 #### TEST 16: Cross-Mission Meta Audit Matrix
 * **Source Data:** `Data/TEST16_cross_mission_evidence_matrix.csv`, `Data/TEST16_peak_summary.csv`, `Data/TEST16_zone_summary.csv`, `Data/TEST16_report.csv`
