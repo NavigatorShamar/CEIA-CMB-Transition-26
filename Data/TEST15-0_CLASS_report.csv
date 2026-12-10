@@ -1,0 +1,2 @@
+timestamp,test,base_dir,files_expected,files_inspected,hdu_rows,field_rows,healpy_available,expected_fields
+2026-06-26 22:24:48,TEST 15-0 — CLASS DR1 FITS Forensic Inspector,C:\Users\valen\Desktop\CEIA-CMB-Transition-26\Audits\CLASS,3,3,6,27,True,V_POLARISATION|Q_POLARISATION|U_POLARISATION|VV|VQ|VU|QQ|QU|UU
