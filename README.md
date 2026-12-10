@@ -1,59 +1,58 @@
 # Canonical Epistemic Integrity Audit (CEIA)
-## Empirical Invariance Protocol: The ℓ ≈ 26 CMB Transition Signature
+## Empirical Invariance Protocol: Low-ℓ CMB Structure & Transition Scale (ℓ ≈ 26)
 
-### Executive Summary
-This repository archives the validation protocols, forensic diagnostics, and statistical significance records of the **Canonical Epistemic Integrity Audit (CEIA)** investigating a recurring structural transition scale around $\ell \approx 26$ in Cosmic Microwave Background (CMB) observations.
+## Executive Summary
+This repository documents the validation protocols, forensic diagnostics, and statistical checks of the Canonical Epistemic Integrity Audit (CEIA) examining a recurring feature near ℓ ≈ 26 (target zone ℓ ∈ [24, 30]) in Cosmic Microwave Background (CMB) datasets.
 
-Evaluated across legacy Planck spectra (TT/TE/EE/BB) as well as multi-mission primary-map audits—spanning **Planck**, **WMAP**, **COBE-DMR**, **QUIJOTE**, and **CLASS**—the protocol tests whether this signature is merely an artifact of modeling choices, smoothing, or cosmic variance, and examines what its cross-mission persistence implies for standard $\Lambda$CDM assumptions at large angular scales.
+Evaluated across legacy Planck spectra (TT/TE/EE/BB) as well as multi-mission audits—spanning Planck, WMAP, COBE-DMR, QUIJOTE, and CLASS—the protocol tests whether this feature persists across independent data products, windows, and splits without model fitting or smoothing on primary sky maps. Results are reported descriptively as empirical audit findings without claiming new physics or falsifying ΛCDM.
 
-### Visual Proof & Lab Diagnostics
-Rendered via the Resonanzraum Standalone Laptop Lab Architecture without $\Lambda$CDM parameter fits, model smoothing, or CEIA operator tuning on primary sky maps:
-* **Figure 1 – CEIA Fingerprint Stability Map:** Cross-spectral behavior around $\ell \approx 26$ under freeze-core conditions (`TEST 06`).
-* **Figure 2 – Real vs. Mock Blind Classification (`TEST 11` / `TEST 11A`):** Blind discrimination and feature-ablation behavior separating real data from $\Lambda$CDM mock realizations under zero-leakage conditions.
-* **Figure 3 – Cross-Mission Meta Audit (`TEST 16`):** Multi-mission comparison of CEIA-zone peaks ($\ell \in [24, 30]$), centroids ($\ell \in [20, 30]$), energy ratios, and split-map stability across **Planck**, **WMAP**, **QUIJOTE**, **CLASS**, and **COBE-DMR** (resolution-limited).
+> **Scope Note:** Tests 01–03 are intentionally omitted from the public repository logbook.
 
-### Validation Pipeline Status
+## Visual Proof & Lab Diagnostics
+Generated on a standalone local lab setup without ΛCDM parameter fits, model smoothing, or CEIA operator tuning on primary sky maps:
+- **Figure 1 – Stability & Freeze-Core Diagnostics (TEST 04–07):** Window-shift behavior, high-ℓ baseline checks, and perturbation thresholds.
+- **Figure 2 – Real vs. Mock Classification & Ablation (TEST 11 / TEST 11A):** Cross-validated separation between real Planck blocks and ΛCDM mock sets, including feature-ablation behavior.
+- **Figure 3 – Cross-Mission Meta Audit (TEST 16):** Multi-mission summary across Planck, WMAP, QUIJOTE, CLASS, and COBE-DMR (resolution- and noise-limited).
 
-#### Part I: Planck Baseline & Statistical / Blind Stress Chain
+## Validation Pipeline Status
+
+### Part I: Stability, Statistical & Blind Audits (TEST 04 – TEST 11A)
+
 | Stage | Focus | Scope / Metric | Status |
 | :--- | :--- | :--- | :--- |
-| **TEST 01** | Low-$\ell$ Admissibility | Planck TT legacy spectrum check | PASSED |
-| **TEST 02** | Standalone Form | Isolated functional families | PASSED |
-| **TEST 03** | Multi-Spectra Hardtest | Joint check across TT, TE, EE, BB | PASSED |
-| **TEST 04** | Reproducibility Audit | Convergence stability across runs | PASSED |
-| **TEST 05** | Window Stability Audit | Scale-boundary perturbation checks | PASSED |
-| **TEST 06** | Freeze-Core Cross-Spectra | Relational fingerprint persistence | PASSED |
-| **TEST 07** | Multi-Family Kill Test | Stress & degradation limits | PASSED |
-| **TEST 08A** | $\Lambda$CDM Mock Frequency | Hit-rate baseline on synthetic skies | PASSED |
-| **TEST 09** | Monte-Carlo Significance | Non-parametric p-value vs. $\Lambda$CDM mocks | PASSED |
-| **TEST 10** | Hidden Target Blind Audit | Blind scale recovery across 8 families | PASSED |
-| **TEST 11** | Real vs. Mock Classification | Blind ML discrimination | PASSED |
-| **TEST 11A** | Feature Ablation Audit | Stability under feature removal | PASSED |
+| **TEST 04 & 06** | Reproducibility & Freeze-Core | Window boundary shifts & cross-spectra (TT/TE/EE/BB) | DOCUMENTED |
+| **TEST 07** | Multi-Family Kill Test | Phase-shifted noise & critical SNR threshold | DOCUMENTED |
+| **TEST 08A** | ΛCDM Mock Frequency | Baseline hit rate on synthetic ΛCDM realizations | DOCUMENTED |
+| **TEST 09** | Monte-Carlo Significance | Non-parametric p-value across 10,000 runs | DOCUMENTED |
+| **TEST 10** | Hidden-Target Blind Audit | Blind recovery across 8 operator families (600 blocks) | DOCUMENTED |
+| **TEST 11** | Real vs. Mock Classification | Blind discrimination (1,200 blocks, 5-fold CV) | DOCUMENTED |
+| **TEST 11A** | Feature Ablation Audit | Stability under `chi2_*` removal and `lc_*` checks | DOCUMENTED |
 
-#### Part II: Multi-Mission Forensic & Cross-Mission Chain
+### Part II: Multi-Mission Forensic & Cross-Mission Chain (TEST 12 – TEST 16)
+
 | Stage | Mission / Scope | Modality / Architecture | Key Audit Focus | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **TEST 12** | **WMAP** (9-Year) | Space / TT | External replication of transition scale near $\ell \approx 26$ | PASSED |
-| **TEST 13** | **COBE-DMR** | Space / TT (Resolution-limited) | Max-Hard forensic & null-control boundary check | PASSED |
-| **TEST 14** | **QUIJOTE** (MFI DR1) | Ground (Tenerife) / TT (Low-freq synchrotron) | Primary FITS inspection, full-map reconstruction (`14A`), half1/half2 split consistency (`14B`) | PASSED |
-| **TEST 15** | **CLASS** (DR1, 40 GHz) | Ground (Atacama) / EE (Q/U spin-2 polarization) | Forensic inspection, E-mode reconstruction (`15A`), M1/M2 split consistency (`15B`) | PASSED |
-| **TEST 16** | **Cross-Mission Meta Audit** | Planck, WMAP, QUIJOTE, CLASS, COBE-limited | Cross-mission peak, centroid, zone ratios, coverage & split-stability matrix | PASSED |
+| **TEST 12** | WMAP (9-Year) | Space / TT | External multi-family audit on published 9-year TT spectrum | DOCUMENTED |
+| **TEST 13 (13B/13C)** | COBE-DMR (4-Year) | Space / TT_LIMITED | Max-Hard, galactic-consistent & naked spectrum boundary check | DOCUMENTED |
+| **TEST 14 (14-0/14A/14B)** | QUIJOTE (MFI DR1) | Ground (Tenerife) / TT (11–19 GHz) | FITS inspection, full-map `I_STOKES` reconstruction & half1/half2 splits | DOCUMENTED |
+| **TEST 15 (15-0/15-0b/15A/15B)** | CLASS (DR1, 40 GHz) | Ground (Atacama) / EE (Q/U polarization) | FITS/map checks, `EE` reconstruction & M1/M2 split consistency | DOCUMENTED |
+| **TEST 16** | Cross-Mission Meta Audit | Planck, WMAP, QUIJOTE, CLASS, COBE | Multi-mission peak, centroid, zone ratio, coverage & split summary | DOCUMENTED |
 
 *(Detailed numerical tables, p-values, feature importances, and per-mission summaries are recorded in `VALIDATION_METRICS.md`.)*
 
-### Cosmological & Modeling Implications
-1. **Continuum vs. Discrete/Relational Structure:** Recurring large-scale structure near $\ell \approx 26$ across distinct instruments and modalities (both intensity TT and polarization EE) motivates testing whether smooth continuum assumptions omit discrete or relational transition behavior.
-2. **Tension with $\Lambda$CDM Expectations:** When synthetic $\Lambda$CDM realizations rarely reproduce the observed signature under identical pipeline constraints, it indicates model tension rather than routine cosmic variance.
-3. **Cross-Probe & Large-Scale Consistency:** Survival across space missions (**COBE**, **WMAP**, **Planck**) and ground-based arrays (**QUIJOTE**, **CLASS**) provides a falsifiable benchmark for testing structural limitations in standard baseline modeling.
-4. **Sharp Transition Behavior:** Steep transition parameters ($\gamma \approx 21$) in the structural characterization point toward rapid transition behavior rather than purely smooth, gradual evolution.
+## Audit Scope & Methodological Notes
+1. **Scale Recurrence vs. Baseline Expectations:** Recurring structure near ℓ ≈ 26 across several independent datasets—alongside a low baseline hit rate in synthetic ΛCDM mocks (TEST 08A) and `p = 0.0259` in Monte-Carlo checks (TEST 09)—motivates careful inspection of large-angle scale behavior rather than assuming pure chance immediately.
+2. **Instrument & Modality Differences:** Datasets differ in resolution, sky coverage, foreground/noise levels, and observables (`TT`, `EE`, and derived audit columns), so each mission is evaluated within its own observational limits.
+3. **Explicit Boundary Cases:** COBE-DMR (`TT_LIMITED`) acts as a resolution- and noise-limited boundary case without signal replication, while ground-based primary maps (QUIJOTE, CLASS) are audited without component separation or foreground modeling.
+4. **Descriptive Interpretation:** Audit metrics characterize empirical consistency across test configurations and splits; they do not by themselves establish new physics or invalidate ΛCDM.
 
-### Repository Structure
-* `Data/` — Aggregated audit tables (`CEIA_KILL_summary.csv`, `TEST10_hidden_target_family_window_summary.csv`, `TEST 11` / `11A` feature matrices, and `TEST 16` cross-mission matrices).
-* `Assets/` — Diagnostic dashboards and multi-mission spectral plots.
-* `VALIDATION_METRICS.md` — Numerical results, statistical tests, and cross-mission audit tables.
-* `ARCHITECTURE.md` — Interface specifications for the Semantics Interference Runtime (SIR) and CEIA components.
+## Repository Structure
+- `Data/` — Aggregated audit tables and summaries (`CEIA_KILL_summary.csv`, `TEST10_hidden_target_family_window_summary.csv`, `TEST 11 / 11A` tables, `TEST 15` / `TEST 16` summaries).
+- `Assets/` — Diagnostic dashboards and multi-mission overview figures.
+- `VALIDATION_METRICS.md` — Numerical results, statistical protocols, and cross-mission audit tables.
+- `ARCHITECTURE.md` — High-level interface and audit structure documentation.
 
-### Verification & IP Notice
-Core proprietary modules of the **Semantics Interference Runtime (SIR)** and **CEIA** operator stack developed by **Zion Technologies** remain closed-source. All forensic logs, summary tables, and reproduction scripts for public datasets are provided for independent verification. To submit a benchmark dataset or request verification details, open an issue or contact the project lead directly.
+## Verification & IP Notice
+Proprietary core operators and internal runtime implementations remain closed-source. Forensic logs, summary tables, and audit scripts for public datasets are provided for transparency and independent verification. To report an issue or inquire about benchmark data, open an issue or contact the project lead directly.
 
 © 2026 Resonanzraum-Initiative. All rights reserved.
